@@ -1,30 +1,40 @@
-# Image Colorization
+# Grayscale Image Colorization using Autoencoders and ResNet50
 
-The corresponding code and notebook can be found [here](https://github.com/ndhers/My-Portfolio/blob/main/Image_Colorization/code.ipynb). The notebook is organized in logical sequential manner.
-For this project, the data comes from the Chinese University of Hong Kong, available [here](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html). It contains about 200,000 color images of celebrity faces. Below is a sample from that dataset:
+The implementation can be found in this [notebook](https://github.com/ndhers/My-Portfolio/blob/main/Image_Colorization/code.ipynb). The notebook follows a logical sequential structure.
+
+## Dataset
+
+The data comes from the Chinese University of Hong Kong's CelebA dataset, available [here](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html), containing approximately 200,000 color images of celebrity faces:
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/Image_Colorization/imgs/example2.png)
 
-TensorFlow Dataset functionalities were used to optimize data loading, augmentation and training processes. For each image in the dataset, we can convert the pixels from RGB color space to LAB colorspace, where the L channel (light intensity) can be used as input and the a,b channels as target variables.
-An example is shown below:
+TensorFlow Dataset functionalities were employed to optimize data loading, augmentation, and training. Images are converted from RGB to CIELAB color space, where the L channel (light intensity) serves as input and the a,b channels as target variables:
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/Image_Colorization/imgs/example3.png)
 
-The training data was augmented to increase the variance of the training dataset and eventually improve model performance on unseen data. These were performed without compromising the semantic meaning of the inputs.
+Data augmentation was applied to increase training variance while preserving semantic meaning.
 
-The performance of two different models was analyzed. The first one is built/trained from scratch. Due to limited computational resources, I kept the architecture simple and the number of trainable parameters small. Inspired by the [paper](https://dl.acm.org/doi/abs/10.1145/2897824.2925974),
-It follows an auto-encoder structure to better learn the representation of the image. The autoencoder architecture is slightly modified for this task by customizing the output layer and adding skip connections. 
-The output layer is set so that we obtain 2-channel images for both a and b channels. The output is then scaled to [-1,1] using tanh function to match the scale of our target variable. Finally, skip connections helped with gradient flow and with capturing the correct semantic meaning of the input image.
-The figure below shows the described architecture. Note that dimensions are slightly off and readers are invited to consult the [notebook](https://github.com/ndhers/My-Portfolio/blob/main/Image_Colorization/code.ipynb) for more accurate dimensions. 
+## Custom Autoencoder Architecture
+
+The first model was built and trained from scratch. Due to computational constraints, the architecture was kept relatively compact. Inspired by Iizuka et al. ([SIGGRAPH 2016](https://dl.acm.org/doi/abs/10.1145/2897824.2925974)), the model follows an autoencoder structure with modifications for colorization:
+
+- Output layer produces 2-channel images (a and b channels)
+- Tanh activation scales output to [-1,1] to match target variable range
+- Skip connections improve gradient flow and preserve semantic information from input
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/Image_Colorization/imgs/architecture.png)
 
-The second model leverages pre-training of a ResNet50 model using ImageNet. By adjusting the input and output dimensions while freezing most of the upstream layers, the model was able perform on this task of colorization.
+Note: Dimensions in the diagram are approximate; refer to the [notebook](https://github.com/ndhers/My-Portfolio/blob/main/Image_Colorization/code.ipynb) for precise specifications.
 
-Both models performed equivalently on the validation sets, so only the custom model (non pre-trained) was tested on unseen data. Using many different test examples, the model performed reasonably well and captured generally well the main colors.
-However, the colors predicted were not as vivid as the ground truth colors. This can be attributed to the relatively small size of both the model and the training data. Also, the scale of the loss output is relatively small and therefore encourages the modelto achieve small losses by predicting grey-tone colors.
+## ResNet50 Transfer Learning
 
-Below are a couple examples, comparing ground truth to predicted colors.
+The second approach leverages a pre-trained ResNet50 model (ImageNet weights). Input and output dimensions were adjusted while freezing most upstream layers to adapt the model for colorization.
+
+## Results
+
+Both models achieved comparable validation performance. The custom autoencoder was selected for evaluation on held-out test data. The model generally captures dominant colors well, though predicted colors tend to be less saturated than ground truth. This can be attributed to model and training data size constraints, as well as the loss function's tendency to favor desaturated predictions.
+
+Example outputs comparing ground truth to predictions:
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/Image_Colorization/imgs/cnn1_output.png)
 

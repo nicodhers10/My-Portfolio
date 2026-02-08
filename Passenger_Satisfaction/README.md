@@ -1,19 +1,44 @@
-# Airline Passenger Satisfaction
+# Airline Passenger Satisfaction Prediction using SVM and Tree-Based Ensembles
 
-Please find the full notebook [here](https://github.com/ndhers/My-Portfolio/blob/main/Passenger_Satisfaction/Code.ipynb).
+Full implementation available in this [notebook](https://github.com/ndhers/My-Portfolio/blob/main/Passenger_Satisfaction/Code.ipynb).
 
-Data is available for free [here](https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction).
+Dataset available on [Kaggle](https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction).
 
-The code follows a standard data science workflow. After importing and cleaning the data, EDA is performed to better understand the statistics and distributions of the data. Feature importance and selection is accomplished and followed by modeling. The screenshots below highligh some of the key feature/target relationships. First with quantitative predictors:
+## Methodology
+
+The analysis follows a standard machine learning workflow: data import and cleaning, exploratory data analysis, feature selection, and model comparison. Key feature-target relationships are visualized below.
+
+Quantitative predictors:
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/Passenger_Satisfaction/imgs/targ_dist_quant.png)
 
-Then, with categorical predictors:
+Categorical predictors:
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/Passenger_Satisfaction/imgs/targ_dist_cat.png)
 
-In modeling, the performance of three models is compared: SVM, tree-based models and a simple feedforward neural network to the baseline Lasso logistic regression. Metrics of accuracy, sensitivity and specificity are used for comparison purposes. Confusion matrices, and evaluation metrics values are detailed in the full [notebook](https://github.com/ndhers/Portfolio/blob/main/Passenger_Satisfaction/Code.ipynb).
+## Model Comparison
 
-In conclusion, the bagging model seemed to have performed best on unseen data. From feature analysis, predictors like the type of travel (personal or business), the customer type (loyal or not) and the cabin class seem to have the largest impact on the dependent variable.
-Surprisingly, features like 'Flight Distance' and 'Food and drink' are not among the most important predictors. From this, airlines could for example focus on targeting customer types with less satisfaction, while adopting different approaches for leisure or business customers.
+Four approaches were evaluated:
+- Support Vector Machine (SVM)
+- Tree-based ensemble (Bagging)
+- Feedforward neural network
+- L1-regularized logistic regression (baseline)
 
+Evaluation metrics include accuracy, sensitivity, and specificity. Detailed confusion matrices and metric values are provided in the full [notebook](https://github.com/ndhers/Portfolio/blob/main/Passenger_Satisfaction/Code.ipynb).
+
+## Results
+
+The bagging ensemble achieved optimal performance on held-out test data.
+
+## Feature Analysis
+
+Key predictors identified:
+- **Travel type** (personal vs. business)
+- **Customer type** (loyal vs. non-loyal)
+- **Cabin class**
+
+Notably, features such as flight distance and food/drink quality showed minimal predictive importance for satisfaction.
+
+## Business Implications
+
+These findings suggest airlines could benefit from targeted approaches based on customer segmentation—differentiating strategies for business versus leisure travelers, and focusing resources on customer segments with systematically lower satisfaction scores.

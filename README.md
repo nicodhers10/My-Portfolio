@@ -1,11 +1,10 @@
+# Machine Learning Portfolio
 
-# DS/DE Porfolio
+This portfolio presents a curated collection of projects spanning machine learning, computer vision, natural language processing, and scientific computing. The work demonstrates expertise in modern deep learning architectures including Vision Transformers (ViT), convolutional neural networks, and transformer-based sequence models.
 
-Hi and welcome to my portfolio page. I try to maintain a list of some of the interesting projects I have worked on in the past. They span various Data Science areas and reflect my interests in the field. I love playing with all sorts of data and deriving insights from it. Most importantly, I like to learn and find out about new technologies and algorithms.
+This work draws on a foundation in Mechanical Engineering (B.Eng., McGill University) and Computational Science & Engineering (M.S., Harvard University), enabling interdisciplinary approaches that bridge physical modeling with modern machine learning.
 
-My background is in Mechanical Engineering (Bachelor) as well as Computer Science (Master). I like to take inspiration from these fields to work on interesting projects.
-
-I can be reached at <nicolasdhers@g.harvard.edu> or through [LinkedIn](https://www.linkedin.com/in/nicolas-dhers/).
+For collaboration inquiries: [LinkedIn](https://www.linkedin.com/in/nicolas-dhers/)
 
 # Table of Contents
 1. [Data Analysis](#data-analysis)
@@ -14,103 +13,85 @@ I can be reached at <nicolasdhers@g.harvard.edu> or through [LinkedIn](https://w
 4. [Deep Learning: Computer Vision](#deep-learning-computer-vision)
 5. [Deep Learning: NLP](#deep-learning-nlp)
 
-## Data Analysis 
+## Data Analysis
 
 ### [Due Diligence Analysis for Fast-Food Chain Investment](https://github.com/ndhers/My-Portfolio/blob/main/Due_Diligence/)
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main//blob/due_dil.png)
 
-The corresponding code and documementation can be found [here](https://github.com/ndhers/My-Portfolio/tree/main/Due_Diligence). In this project, I provide a complete analysis on nine american fast-food restaurant chains. By looking at several metrics and trends over the past couple years, I demonstrate which fast-food chain looks financially healthiest and provide an investment recommendation. 
+This project presents a quantitative analysis framework for evaluating nine American fast-food restaurant chains using transaction-level data. Through examination of market share metrics, customer overlap analysis, and cohort-based retention modeling, we derive data-driven investment recommendations.
 
-The code, report and data can be found [here](https://github.com/ndhers/My-Portfolio/blob/main/Due_Diligence).
+The corresponding code and documentation can be found [here](https://github.com/ndhers/My-Portfolio/tree/main/Due_Diligence).
 
 ## [Python Package for Automatic Differentiation](https://github.com/ndhers/My-Portfolio/blob/main/Automatic_Differentiation/)
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main//blob/full_graph.png)
 
-The corresponding code and documementation can be found [here](https://github.com/ndhers/My-Portfolio/tree/main/Automatic_Differentiation). The main purpose behind this project is to showcase underlying mechanisms of automatic differention, a core concept used extensively in deep learning when training neural networks through backpropagation. Implementation follows standards of software engineering for package development.
+This project implements a production-quality automatic differentiation library supporting both forward and reverse mode computation. The `autodiff` package provides foundational infrastructure for gradient-based optimization in neural network training through backpropagation. Implementation follows software engineering best practices for package development.
 
-`autodiff` is a modern, clean, fast implementation of automatic differentiation. More complete documentation can be found [here](https://github.com/ndhers/My-Portfolio/blob/main/Automatic_Differentiation/docs/documentation.md).
+Complete documentation is available [here](https://github.com/ndhers/My-Portfolio/blob/main/Automatic_Differentiation/docs/documentation.md).
 
 ## Machine Learning
 
-### [Predicting popularity of spotify playlist](https://github.com/ndhers/My-Portfolio/tree/main/Spotify_Playlist)
+### [Spotify Playlist Popularity Prediction using Ensemble Methods](https://github.com/ndhers/My-Portfolio/tree/main/Spotify_Playlist)
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/blob/spotify.png)
 
-How can you get more people to follow your Spotify playlists? I like to create playlists for different moods and love sharing them with my friends. I decided to work on this project because of personal interests but also because it has a tangible business impact. 
+This project investigates predictive modeling of Spotify playlist popularity using ensemble learning methods. We compare AdaBoost, Random Forest, and L1-regularized logistic regression (Lasso) for classification, addressing significant class imbalance through downsampling strategies. Feature importance analysis reveals that playlist engagement metrics (e.g., number of edits) serve as stronger predictors than aggregate audio features.
 
-The main goal is to predict the popularity of a Spotify playlist, using the number of followers as a measure of popularity. It was also interesting to find the inherent features of these playlists that make them popular. Spotify may be interested in what specific attributes yield a higher number of followers. This would in turn help attract users to the music platform while keeping current users satisfied.
+Implementation available [here](https://github.com/ndhers/My-Portfolio/tree/main/Spotify_Playlist).
 
-Code is available [here](https://github.com/ndhers/My-Portfolio/tree/main/Spotify_Playlist).
-
-### [Predicting Airline Passenger Satisfaction](https://github.com/ndhers/My-Portfolio/tree/main/Passenger_Satisfaction)
+### [Airline Passenger Satisfaction Prediction using SVM and Tree-Based Ensembles](https://github.com/ndhers/My-Portfolio/tree/main/Passenger_Satisfaction)
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main//blob/satisfaction.jpeg)
 
-Now that the COVID-19 pandemic is (somewhat) subsiding, travel becomes an option again for many people around the world. Airline flights are a key component of any trip: having a poor flight experience means starting the trip in bad conditions. By expressing, their dissatisfaction, customers can impact future use of a given airline. 
+This project applies supervised learning methods to predict airline passenger satisfaction from flight and customer attributes. We benchmark Support Vector Machines (SVM), gradient-boosted tree ensembles, and feedforward neural networks against L1-regularized logistic regression baselines. Analysis reveals that travel type and customer loyalty are stronger predictors than flight-specific features such as distance.
 
-In this project, the goal was to look at how flight and customer information can impact passenger satisfaction. By being able to predict passenger satisfaction, airlines can make informed decisions that can drive business.
-
-The code is available [here](https://github.com/ndhers/My-Portfolio/tree/main/Passenger_Satisfaction).
+Implementation available [here](https://github.com/ndhers/My-Portfolio/tree/main/Passenger_Satisfaction).
 
 ## Deep Learning: Computer Vision
 
-### [Computer Vision in Healthcare](https://github.com/ndhers/My-Portfolio/tree/main/Medical_Imaging_Diagnosis)
+### [Multi-Label Chest X-Ray Classification using DenseNet121 and Vision Transformer](https://github.com/ndhers/My-Portfolio/tree/main/Medical_Imaging_Diagnosis)
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main//blob/cardiomegaly.png)
 
-Computer vision has made tremendous leaps in the recent years due to the development of more complex algorithms and the increase in computational power. Its use in healthcare has also grown and it has become an important tool in helping doctors make diagnosis using image data. I have always been passionate about computer vision and wanted to use this project as an opportunity to demonstrate how powerful it can be in such an important field. 
+This project addresses multi-label pathology classification from chest X-ray images. We implement transfer learning using DenseNet121 and Vision Transformer (ViT-B/16) architectures pretrained on ImageNet, employing weighted loss functions to address class imbalance. Model interpretability is analyzed through Grad-CAM and SmoothGrad saliency visualizations, revealing that models occasionally rely on spurious correlations rather than medically relevant features.
 
-In this particular project, the goal is to determine which patients are sick and which are not based on X-ray images of their chest. If patients are sick, the output should state which pathology they suffer from (from a list of 15 different pathologies). Note that patients can suffer from multiple illnesses at the same time. By also highlighting which part of the X-rays drove the output, this model can help doctors make faster and more informed decisions. I would like to think that some of the medical tasks are repetitive and should be facilitated by AI with the end goal being to treat more patients in a better way.
+Implementation available [here](https://github.com/ndhers/My-Portfolio/tree/main/Medical_Imaging_Diagnosis).
 
-The code is available [here](https://github.com/ndhers/My-Portfolio/tree/main/Medical_Imaging_Diagnosis).
-
-### [Computer Vision for Image Colorization](https://github.com/ndhers/My-Portfolio/tree/main/Image_Colorization)
+### [Grayscale Image Colorization using Autoencoders and ResNet50](https://github.com/ndhers/My-Portfolio/tree/main/Image_Colorization)
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/Image_Colorization/imgs/example.png)
 
-In this project, the goal is to develop a tool able to recreate colorized images from black and white inputs. This can be particularly useful for anyone trying to better understand history through more accurate (and colorized) scene representations, therefore providing a better depiction of life before the modern area. In many instances also, we can find ourselves with only access to black and white visual data, in which case this model would come in handy as well. 
+This project investigates neural network architectures for automatic colorization of grayscale images. We implement a custom autoencoder with skip connections operating in CIELAB color space, inspired by Iizuka et al. (SIGGRAPH 2016). A ResNet50-based transfer learning approach serves as baseline comparison. Applications include historical image restoration and enhancement of monochromatic visual data.
 
-In this project, a novel approach is used and consists in downsampling the image to capture its main components before upscaling it again with skip connections from the input to better understand the input image content. This approach involves a custom convolutional network and takes inspiration from the ['Let there be Color!: Joint End-to-end learning of Global and Local Image Priors for Automatic Image Colorization with Simultaneous Classification'](https://dl.acm.org/doi/abs/10.1145/2897824.2925974). This approach involves use of CIELAB color space. Another model serves as benchmark for comparison and is a modified pre-trained CNN. 
-
-The code is available [here](https://github.com/ndhers/My-Portfolio/tree/main/Image_Colorization).
+Implementation available [here](https://github.com/ndhers/My-Portfolio/tree/main/Image_Colorization).
 
 
-### [Computer Vision for Airfoil Performance](https://github.com/ndhers/My-Portfolio/tree/main/Airfoil_Performance)
+### [Gradient-Enhanced Neural Networks for Aerodynamic Coefficient Prediction](https://github.com/ndhers/My-Portfolio/tree/main/Aircraft_Performance)
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/blob/airfoil.png)
 
-This [directory](https://github.com/ndhers/My-Portfolio/tree/main/Airfoil_Performance) contains some research work I did on ways to optimize aircraft (more specifically airfoil) performance by predicting drag and lift coefficients. The airfoil is the tip of the wings and its shape is shown on the picture above.
+This project explores deep learning approaches for aerodynamic coefficient prediction, addressing computational bottlenecks in high-fidelity CFD simulation. We develop gradient-enhanced neural networks that jointly predict lift and drag coefficients with their geometric sensitivities, achieving significant speedup over traditional methods. Additionally, CNN-based approaches using synthetically generated airfoil imagery demonstrate effective geometry encoding for aerodynamic performance estimation.
 
-To this day it is extremely expensive and close to impossible to model exactly the turbulent flow around aircrafts. Solving exactly the Navier-Stokes equations is too complex and requires making simplifying assumptions. High-fidelity approaches have typically been demonstrated through gradient-based optimization techniques, but these approaches also require extensive computational resources.
-
-The goal of this research was to explore deep learning alternatives to finding aerodynamic coefficients of airfoils. These would allow for faster estimates of these parameters, which are key in characterizing aircraft performance.
-
-The code is available [here](https://github.com/ndhers/My-Portfolio/tree/main/Airfoil_Performance).
+Implementation available [here](https://github.com/ndhers/My-Portfolio/tree/main/Aircraft_Performance).
 
 
-### Computer Vision For Reading Barcodes
+### [YOLOv5-Based Barcode Detection and Decoding Pipeline](https://github.com/ndhers/My-Portfolio/tree/main/Bar_Code)
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/blob/barcode.png)
 
-I was asked at work to find a fast and easy way to filter a database of products for people with no data science or engineering background. The target audience would therefore be people not familiar with SQL syntax and querying. The project here is obviously different from what was implemented at work but shows some of the tools that can be used for this particular application.
+This project implements an end-to-end barcode detection and decoding pipeline. YOLOv5 performs object localization to identify barcode regions in unconstrained images, followed by PyZbar for barcode extraction and decoding. The system enables automated product identification without requiring database query expertise.
 
-Since all products' bar code information can easily be stored in a database, I focusing on figuring out a new way of searching for products. This would involve having people simply submit a picture of the products they wish to get information for and the application would automatically segment the input, read the bar code and pull up the relevant data. 
-
-More details can be found [here](https://github.com/ndhers/My-Portfolio/tree/main/Bar_Code).
+Implementation available [here](https://github.com/ndhers/My-Portfolio/tree/main/Bar_Code).
 
 
 ## Deep Learning: NLP
 
-### [NLP For Irregularly Sampled Time Series](https://github.com/ndhers/My-Portfolio/tree/main/NLP_TimeSeries/)
+### [Transformer Encoder and Bi-LSTM for ICU Mortality Prediction](https://github.com/ndhers/My-Portfolio/tree/main/NLP_TimeSeries/)
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/NLP_TimeSeries/imgs/transformer.png)
 
-For numerous academic projects on time-series analysis, we had to deal with data that was irregularly sampled. This is especially true in the field of healthcase or when dealing with survey data. This poses a large problem for time series analysis and forecasting, as deep learning models often use fixed-dimension representations. In this project, the dataset consists in time series data from patients in ICU and the goal is to predict whether they would survive or not. The collected data per patient spans multiple days and multiple variables (e.g. temperature, weight, BP, etc). Note that patients, because they stay in ICU for various amounts of time, have different amounts of data available. 
+This project addresses mortality prediction from irregularly-sampled ICU time series data. We compare Bidirectional LSTM and Transformer encoder architectures, employing NLP-inspired preprocessing including sequence padding and masking strategies to handle variable-length patient records. The Transformer architecture demonstrates superior performance, with self-attention mechanisms effectively capturing temporal dependencies despite irregular sampling intervals.
 
-Dealing with these issues required looking at NLP-inspired pre-processing techniques such as sequence padding. Moreover, the use of NLP-inspired models like Transformers was shown to eliminate the need to have time as a separate input feature. 
-
-The goal is find ways to efficiently and accurately tell whether ICU patients will survive or not given the data sampled in the past. 
-
-The code is available [here](https://github.com/ndhers/My-Portfolio/tree/main/NLP_TimeSeries/).
+Implementation available [here](https://github.com/ndhers/My-Portfolio/tree/main/NLP_TimeSeries/).

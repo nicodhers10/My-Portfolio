@@ -1,36 +1,49 @@
-# Due Diligence Analysis On Fast-Food Chains
+# Due Diligence Analysis for Fast-Food Chain Investment
 
-In this project, I wanted to run an outside-in diligence analysis with transaction-level data across nine different restaurant chains. The goal is the be able to identify which companies look financially healthiest for a potential investment.
-I am personally interested in the applications of data science and data anlysis in the context of alternative investments like Private Equity. I believe that leveraging alternative data like transaction-level data shown here, when combined with overall company financials such as revenue, margins, EBITDA and free cash flows can help drive smarter and better investment decisions.
+This project presents an outside-in diligence framework using transaction-level data across nine restaurant chains to identify financially healthy investment candidates.
 
-The data looks at transaction information from 9 different restaurant chains: Chipotle, PaneraBread, Dunkin Donuts, Wingstop, Subway, Taco Bell, Jimmy John’s, Sweetgreen, Shake Shack and Burger King. The dataset spans transactions that occurred between 2019 and 2022.
-Since the dataset was too large, I could not upload it here. I will provide a quick overview instead. There are four different data tables.
-Each of the four tables serves a different purpose:
-<ul>
-<li>Qsr_case_study_transactions looks at order information. For example, it includes information about the order price, discount, item bought and quantity.</li> 
-<li>Qsr_case_study_merchants looks at restaurant chain information. This provides more information into what each merchant sells.</li>
-<li>Qsr_case_study_users looks at customer information. This provides information on users who have placed an order and includes data such as the state they live in, their gender, their income bracket, etc.</li>
-<li>Qsr_case_study_descriptions provides descriptions of the items being bought and sold.</li>
-</ul>
+## Motivation
 
-The code for the analysis is included in this [notebook](https://github.com/ndhers/My-Portfolio/blob/main/Due_Diligence/main.ipynb). An excel sheet with the key output and figures is found [here](https://github.com/ndhers/My-Portfolio/blob/main/Due_Diligence/output.xlsx).
-Finally, a written report for communicating the results in a clear and less technical manner is found in this [document](https://github.com/ndhers/My-Portfolio/blob/main/Due_Diligence/Summary_and_Takeaways.docx). 
+This work explores the application of alternative data sources in investment decision-making, particularly for private equity contexts. Transaction-level data, when combined with traditional financial metrics (revenue, margins, EBITDA, free cash flows), can enhance investment due diligence and support more informed capital allocation.
 
-I analyzed metrics such as quarterly order volume market share and quarterly revenue market share broken down by state and by household income group. Metrics such as customer overlap and repurchase rate for
-different cohorts are also computed and leveraged for a complete analysis. Trends over the past couple years are analyzed to understand past behavior and make guesses on the future. Below is an example taken from the analysis where we see the percentage of customer overlap in 2022. 
+## Dataset
+
+The analysis examines transaction data from nine restaurant chains: Chipotle, Panera Bread, Dunkin Donuts, Wingstop, Subway, Taco Bell, Jimmy John's, Sweetgreen, Shake Shack, and Burger King. The dataset spans 2019-2022.
+
+Due to data size constraints, the dataset is not included in this repository. The data comprises four tables:
+- **Transactions**: Order information including price, discounts, items, and quantities
+- **Merchants**: Restaurant chain metadata and product offerings
+- **Users**: Customer demographics including state, gender, and income bracket
+- **Descriptions**: Item descriptions and categories
+
+## Implementation
+
+Analysis code is available in this [notebook](https://github.com/ndhers/My-Portfolio/blob/main/Due_Diligence/main.ipynb). Key outputs and visualizations are compiled in this [Excel file](https://github.com/ndhers/My-Portfolio/blob/main/Due_Diligence/output.xlsx). A non-technical summary report is available in this [document](https://github.com/ndhers/My-Portfolio/blob/main/Due_Diligence/Summary_and_Takeaways.docx).
+
+## Analysis Framework
+
+Metrics computed include:
+- Quarterly order volume market share
+- Quarterly revenue market share (by state and household income)
+- Customer overlap analysis
+- Cohort-based repurchase rate analysis
+
+Customer overlap analysis (2022):
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/blob/cust_overlap.png)
 
-And here is the cohort analysis output for Chipotle demonstrating repurchase rate for different 'join-in' cohorts:
+Cohort analysis for Chipotle showing repurchase rates by join cohort:
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/blob/cohort.png)
 
-Even though Dunkin Donuts' brand is very strong and the chain has shown increasing revenue market share over the past quarters, my final recommendation is Chipotle. Given the results shown in the output excel [file](https://github.com/ndhers/My-Portfolio/blob/main/Due_Diligence/output.xlsx) and
-[report](https://github.com/ndhers/My-Portfolio/blob/main/Due_Diligence/Summary_and_Takeaways.docx), Chipotle dominates its counterparts in all of revenue market share, order volume market share and total number of customers. Chipotle is also repeatedly among the top restaurant chains in revenue market shares within those states that brought most overall revenue.
-It is the leading restaurant chain by revenue market share in all of the household income brackets.
-I also demonstrated the quality of user experience at Chipotle, which has maintained the second highest retention rate among its competitors, only beaten by Dunkin Donuts. This shows great ability at finding ways to keeping new customers excited and interested in their products. 
-Finally, through the Customer Overlap analysis, it was shown that Chipotle possesses the strongest brand values and customer loyalty. It is able to maintain the highest number of exclusive customers, while keeping percentages of its customers that also consume at other chains low. 
+## Investment Recommendation
 
+While Dunkin Donuts demonstrates strong brand recognition and increasing revenue market share, the analysis recommends **Chipotle** based on:
 
+1. **Market Leadership**: Dominant position in revenue market share, order volume, and customer count
+2. **Geographic Strength**: Consistently among top performers by revenue in high-revenue states
+3. **Income Segment Performance**: Leading revenue market share across all household income brackets
+4. **Customer Retention**: Second-highest retention rate (behind only Dunkin Donuts), indicating effective customer engagement
+5. **Brand Loyalty**: Highest proportion of exclusive customers with minimal overlap to competing chains
 
-
+Detailed supporting analysis is available in the [output file](https://github.com/ndhers/My-Portfolio/blob/main/Due_Diligence/output.xlsx) and [summary report](https://github.com/ndhers/My-Portfolio/blob/main/Due_Diligence/Summary_and_Takeaways.docx).

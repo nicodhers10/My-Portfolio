@@ -1,32 +1,46 @@
-# Spotify Playlist Popularity
+# Spotify Playlist Popularity Prediction using Ensemble Methods
 
-Please find the full notebook [here](https://github.com/ndhers/My-Portfolio/blob/main/Spotify_Playlist/code.ipynb). This [notebook](https://github.com/ndhers/My-Portfolio/blob/main/Spotify_Playlist/preprocessing.ipynb) contains some code that was used to facilitate data loading and preprocessing.
+Full implementation available in this [notebook](https://github.com/ndhers/My-Portfolio/blob/main/Spotify_Playlist/code.ipynb). Data loading and preprocessing utilities are in this [notebook](https://github.com/ndhers/My-Portfolio/blob/main/Spotify_Playlist/preprocessing.ipynb).
 
-Data was collected from the Spotify API, using a Python library for the Spotify Web API named Spotipy that only required access to a Spotify account. More info can be found [here](https://spotipy.readthedocs.io/en/2.22.1/).
-Since the obtained metadata pertained to single songs only, it was aggregated across playlists by taking the average. Some of the metadata available from the API included descriptors like "acousticness", "danceability", "energy", "instrumentalness", "valence" and so on.
+## Data Collection
 
-Because of the size of the data, a multithreaded python routine was used to import it in a parallel fashion. 
+Data was collected from the Spotify API using the [Spotipy](https://spotipy.readthedocs.io/en/2.22.1/) Python library. Since metadata is available at the song level, features were aggregated across playlists by computing averages. Available features include acousticness, danceability, energy, instrumentalness, valence, and related audio descriptors.
 
-Once imported, preliminary EDA was conducted on the data to identify potential predictor correlations, feature importance, outliers and class imbalance. It was obvious that many of the input features were highly correlated like the ones involving duration and time (e.g. number of tracks in playlist, length (in time) of playlist, number of albums in
-playlist). In order to deal with class imbalance, I decided to bin data together and treat the problem as a classification one with a predefined threshold of number of followers. 
-A significant issue was also class imbalance, as most playlists only have few followers as shown below. Down-sampling the majority class (low followers) was performed here. 
+Due to dataset size, a multithreaded Python routine was implemented for parallel data import.
 
-Because down-sampling was performed, ROC-AUC was used as primary evaluation metric to account for true/false positive rates. 
+## Exploratory Data Analysis
 
-Through Lasso Logistic Regression, key predictors were highlighted and shown to have the larger effects on making a playlist popular. In that sense, the number of edits to a playlist was the most impactful predictor, which makes intuitive sense as more work was put into putting together the playlist.
-On the other hand, descriptors like "loudness" and "liveness" which were aggregated across playlists tend not to have that big of an impact on our target variable. 
+Preliminary analysis identified feature correlations, assessed feature importance, detected outliers, and quantified class imbalance. High correlations were observed among duration-related features (track count, playlist length, album count).
 
-Comparing model performance to the baseline Lasso LR model, ada-boosting came out on top over random forest model, as we can see below. We focused on tree-based models to account for the presence of outliers and scale difference between our data/features. 
-This is a compromise made that also neglects the fact that most popular playlists are in fact outliers and should therefore have a strong impact on the outcome. Further analysis would be needed here.
+To address class imbalance, the problem was reformulated as binary classification with a follower threshold, and downsampling was applied to the majority class (low followers):
+
+![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/Spotify_Playlist/imgs/tsne.png)
+
+t-SNE visualization reveals substantial overlap between popular and unpopular playlist classes, indicating classification difficulty.
+
+## Evaluation Metric
+
+ROC-AUC was selected as the primary evaluation metric to account for class imbalance and assess true/false positive rate tradeoffs.
+
+## Feature Importance
+
+L1-regularized logistic regression (Lasso) identified key predictors. The number of playlist edits emerged as the strongest predictor—playlists with more curation effort tend to achieve higher popularity. Aggregated audio features like loudness and liveness showed minimal predictive power.
+
+## Model Comparison
+
+Three models were benchmarked against Lasso logistic regression:
+- Random Forest
+- AdaBoost
+- Lasso Logistic Regression (baseline)
+
+AdaBoost achieved the best performance:
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/Spotify_Playlist/imgs/model_result.png)
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/Spotify_Playlist/imgs/roc_curve.png)
 
-Using dimensionality reduction 2D visualizations with TSNE, it was obvious that popular and non-popular playlists are tricky to separate (see below). They seem to overlap, therefore making the classification problem harder. 
+Tree-based models were prioritized to handle outliers and feature scale differences, though this approach may underweight the influence of popular playlists which themselves represent outliers.
 
-![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/Spotify_Playlist/imgs/tsne.png)
+## Business Applications
 
-How could we use these findings to drive business? Based on the EDA here, only a very small percentage of the playlists that are popular. However, many unpopular playlists have similar characteristics as the popular playlists and could also be indicative of potential popular playlists that did not get promoted enough or did not receive enough exposure to make it popular.
-One could therefore use the model above to discover these potential popular playlists and give them enough exposure to allow creators to receive the proper feedback. Furthermore, one could use these results and build popular playlists based on the important features that were highlighted. In this way, Spotify would be able to generates playlists that have a high likelihood of being popular.
-
+Analysis reveals that only a small percentage of playlists achieve high popularity. However, many unpopular playlists share characteristics with popular ones, suggesting potential for growth with increased exposure. The model could identify such high-potential playlists for promotion. Additionally, insights from feature importance analysis could inform creation of curated playlists optimized for popularity.

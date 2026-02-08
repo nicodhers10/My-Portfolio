@@ -1,21 +1,29 @@
-# Leveraging Computer Vision for Reading Barcodes
+# YOLOv5-Based Barcode Detection and Decoding Pipeline
 
-In this project, I wanted to build a workflow that would facilitate product lookup and save people time and resources. Instead of having to understand the intricacies of SQL and databases, one could upload an image
-of the product they look to get information on and the model would be able to find the associated bar code and pull up the relevant data.
+This project implements an end-to-end system for automated product identification through barcode detection and decoding.
 
-The workflow can be followed throughout this [notebook](https://github.com/ndhers/My-Portfolio/blob/main/Bar_Code/bar_code_nb.ipynb).
+## Motivation
 
-To do so, I used the famous segmentation algorithm YOLOv5, free of access on [Github](https://github.com/ultralytics/yolov5). 
+The goal was to develop a workflow enabling product database queries without requiring SQL expertise. Users can submit product images, and the system automatically localizes barcodes, extracts encoded information, and retrieves corresponding product data.
 
-I trained it on a labeled dataset of products and their respective bar code segmentations that followed YOLO target output conventions. The data is also freely available [here](https://www.kaggle.com/datasets/whoosis/barcode-detection-annotated-dataset).
+Implementation available in this [notebook](https://github.com/ndhers/My-Portfolio/blob/main/Bar_Code/bar_code_nb.ipynb).
 
-We can then use the saved weights for inference for any custom input image. I used the following picture of my allergy meds:
+## Object Detection with YOLOv5
+
+We employed the YOLOv5 architecture, available on [GitHub](https://github.com/ultralytics/yolov5), for barcode localization.
+
+The model was trained on a labeled dataset of products with barcode annotations following YOLO target conventions. The dataset is publicly available on [Kaggle](https://www.kaggle.com/datasets/whoosis/barcode-detection-annotated-dataset).
+
+## Inference Pipeline
+
+The trained model weights enable inference on arbitrary input images. Example input image:
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/blob/test_original.jpg)
 
-After performing segmentation, here is the output:
+Segmentation output with detected barcode region:
 
 ![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/blob/test.jpg)
 
-I then used a Python [package Pyzbar](https://pypi.org/project/pyzbar/) for reading bar codes. By extracting the sequence of characters and numbers, one can then easily look up the corresponding product information.
+## Barcode Decoding
 
+Following detection, the [PyZbar](https://pypi.org/project/pyzbar/) library extracts the encoded character sequence from the localized barcode region. This sequence can then be used for database lookup to retrieve associated product information.

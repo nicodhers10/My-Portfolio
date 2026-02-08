@@ -55,7 +55,7 @@ pip install AutoDiff-jnrw
 
 If you would like the latest development version, you may also install the package directly from the GitHub repo. To do so:
 
-1. Clone the source from [GitHub](https://github.com/cs107-jnrw/cs107-FinalProject).
+1. Clone the source from [GitHub](https://github.com/ndhers/My-Portfolio/tree/main/Automatic_Differentiation).
 2. Change the directory into the cloned folder and run the following command to install the package.
 
 ```bash
@@ -130,14 +130,12 @@ coverage html
 
 # Software Organization
 
-Here's how our project repo will be organized:
+Here's how the project is organized:
 
 ```
-cs107-FinalProject/
+autodiff/
 ├─ docs/
 │  ├─ documentation.md
-│  ├─ milestone1.md
-│  ├─ milestone2.md
 ├─ LICENSE
 ├─ README.md
 ├─ setup.cfg
@@ -373,7 +371,7 @@ The neural network models are trained on a simplified MNIST dataset. The full de
 
 Automatic differentiation has many applications in a variety of disciplines of engineering and science. It is a key component of many optimization algorithms that are used in dynamics, physics as well as computer science and Machine Learning. Its impact therefore goes beyond simple derivative cases and has far-reaching implications in these scientific domains.
 
-As a result, it is important to acknowledge that this package is merely a tool that was developed purely for academic purposes to help us better understand the system development process. We understand that this package could also be misused and could have negative implications for individual privacy and well-being. Examples of misuse include Machine Learning algorithms that could invade individual privacy for political or financial profit.
+As a result, it is important to acknowledge that this package was developed as a learning exercise to better understand automatic differentiation and the system development process. We understand that this package could potentially be misused with negative implications for individual privacy and well-being. Examples of misuse include Machine Learning algorithms that could invade individual privacy for political or financial profit.
 
 Despite the above, we believe our package should still be distributed given the importance and widespread use of automatic differentiation. In order to avoid potential ethical violations, we suggest the implementation of a screening process that would evaluate the safety of using the package for a specific application.
 
@@ -385,6 +383,6 @@ We believe in the importance of inclusivity in software development. We strived 
 
 As an extension to our feed-forward neural network application, we could also implement new integration tests pertaining to different areas of applications such as Hamiltonian Monte Carlo sampling, numerical optimization or variational inference. These tests would help demonstrate both the robustness of our implementation as well as the ease of use of our package.
 
-Furthermore, we would have liked to add a visualization functionality to our library that would enable the user to see the resulting computation graph and/or the evaluation trace table illustrating the underlying computations of Automatic Differentiation. This would also be a great academic tool to better understand the algorithm.
+Furthermore, we would have liked to add a visualization functionality to our library that would enable the user to see the resulting computation graph and/or the evaluation trace table illustrating the underlying computations of Automatic Differentiation. This would serve as an educational tool to better understand the algorithm.
 
 Along the same lines, we would love to see a graphical user interface of our package implemented. The user could simply enter the function and the variables required for derivation and our library would work in the backend to output the results along with a computation graph or an evaluation trace table. The GUI would make it easier for users less familiar with programming to run our package.

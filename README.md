@@ -7,47 +7,11 @@ This work draws on a foundation in Mechanical Engineering (B.Eng., McGill Univer
 For collaboration inquiries: [LinkedIn](https://www.linkedin.com/in/nicolas-dhers/)
 
 # Table of Contents
-1. [Data Analysis](#data-analysis)
-2. [Python Package for Automatic Differentiation](#python-package-for-automatic-differentiation)
+1. [Deep Learning: Computer Vision](#deep-learning-computer-vision)
+2. [Deep Learning: NLP](#deep-learning-nlp)
 3. [Machine Learning](#machine-learning)
-4. [Deep Learning: Computer Vision](#deep-learning-computer-vision)
-5. [Deep Learning: NLP](#deep-learning-nlp)
-
-## Data Analysis
-
-### [Due Diligence Analysis for Fast-Food Chain Investment](https://github.com/ndhers/My-Portfolio/blob/main/Due_Diligence/)
-
-![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main//blob/due_dil.png)
-
-This project presents a quantitative analysis framework for evaluating nine American fast-food restaurant chains using transaction-level data. Through examination of market share metrics, customer overlap analysis, and cohort-based retention modeling, we derive data-driven investment recommendations.
-
-The corresponding code and documentation can be found [here](https://github.com/ndhers/My-Portfolio/tree/main/Due_Diligence).
-
-## [Python Package for Automatic Differentiation](https://github.com/ndhers/My-Portfolio/blob/main/Automatic_Differentiation/)
-
-![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main//blob/full_graph.png)
-
-This project implements a production-quality automatic differentiation library supporting both forward and reverse mode computation. The `autodiff` package provides foundational infrastructure for gradient-based optimization in neural network training through backpropagation. Implementation follows software engineering best practices for package development.
-
-Complete documentation is available [here](https://github.com/ndhers/My-Portfolio/blob/main/Automatic_Differentiation/docs/documentation.md).
-
-## Machine Learning
-
-### [Spotify Playlist Popularity Prediction using Ensemble Methods](https://github.com/ndhers/My-Portfolio/tree/main/Spotify_Playlist)
-
-![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/blob/spotify.png)
-
-This project investigates predictive modeling of Spotify playlist popularity using ensemble learning methods. We compare AdaBoost, Random Forest, and L1-regularized logistic regression (Lasso) for classification, addressing significant class imbalance through downsampling strategies. Feature importance analysis reveals that playlist engagement metrics (e.g., number of edits) serve as stronger predictors than aggregate audio features.
-
-Implementation available [here](https://github.com/ndhers/My-Portfolio/tree/main/Spotify_Playlist).
-
-### [Airline Passenger Satisfaction Prediction using SVM and Tree-Based Ensembles](https://github.com/ndhers/My-Portfolio/tree/main/Passenger_Satisfaction)
-
-![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main//blob/satisfaction.jpeg)
-
-This project applies supervised learning methods to predict airline passenger satisfaction from flight and customer attributes. We benchmark Support Vector Machines (SVM), gradient-boosted tree ensembles, and feedforward neural networks against L1-regularized logistic regression baselines. Analysis reveals that travel type and customer loyalty are stronger predictors than flight-specific features such as distance.
-
-Implementation available [here](https://github.com/ndhers/My-Portfolio/tree/main/Passenger_Satisfaction).
+4. [Data Analysis](#data-analysis)
+5. [Python Package for Automatic Differentiation](#python-package-for-automatic-differentiation)
 
 ## Deep Learning: Computer Vision
 
@@ -95,3 +59,39 @@ Implementation available [here](https://github.com/ndhers/My-Portfolio/tree/main
 This project addresses mortality prediction from irregularly-sampled ICU time series data. We compare Bidirectional LSTM and Transformer encoder architectures, employing NLP-inspired preprocessing including sequence padding and masking strategies to handle variable-length patient records. The Transformer architecture demonstrates superior performance, with self-attention mechanisms effectively capturing temporal dependencies despite irregular sampling intervals.
 
 Implementation available [here](https://github.com/ndhers/My-Portfolio/tree/main/NLP_TimeSeries/).
+
+## Machine Learning
+
+### [Spotify Playlist Popularity Prediction using Ensemble Methods](https://github.com/ndhers/My-Portfolio/tree/main/Spotify_Playlist)
+
+![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main/blob/spotify.png)
+
+This project investigates predictive modeling of Spotify playlist popularity using ensemble learning methods. We compare AdaBoost, Random Forest, and L1-regularized logistic regression (Lasso) for classification, addressing significant class imbalance through downsampling strategies. Feature importance analysis reveals that playlist engagement metrics (e.g., number of edits) serve as stronger predictors than aggregate audio features.
+
+Implementation available [here](https://github.com/ndhers/My-Portfolio/tree/main/Spotify_Playlist).
+
+### [Airline Passenger Satisfaction Prediction using SVM and Tree-Based Ensembles](https://github.com/ndhers/My-Portfolio/tree/main/Passenger_Satisfaction)
+
+![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main//blob/satisfaction.jpeg)
+
+This project applies supervised learning methods to predict airline passenger satisfaction from flight and customer attributes. We benchmark Support Vector Machines (SVM), gradient-boosted tree ensembles, and feedforward neural networks against L1-regularized logistic regression baselines. Analysis reveals that travel type and customer loyalty are stronger predictors than flight-specific features such as distance.
+
+Implementation available [here](https://github.com/ndhers/My-Portfolio/tree/main/Passenger_Satisfaction).
+
+## Data Analysis
+
+### [Due Diligence Analysis for Fast-Food Chain Investment](https://github.com/ndhers/My-Portfolio/blob/main/Due_Diligence/)
+
+![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main//blob/due_dil.png)
+
+This project presents a quantitative analysis framework for evaluating nine American fast-food restaurant chains using transaction-level data. Through examination of market share metrics, customer overlap analysis, and cohort-based retention modeling, we derive data-driven investment recommendations.
+
+The corresponding code and documentation can be found [here](https://github.com/ndhers/My-Portfolio/tree/main/Due_Diligence).
+
+## [Python Package for Automatic Differentiation](https://github.com/ndhers/My-Portfolio/blob/main/Automatic_Differentiation/)
+
+![img not available](https://raw.githubusercontent.com/ndhers/My-Portfolio/main//blob/full_graph.png)
+
+This project implements a production-quality automatic differentiation library supporting both forward and reverse mode computation. The `autodiff` package provides foundational infrastructure for gradient-based optimization in neural network training through backpropagation. Implementation follows software engineering best practices for package development.
+
+Complete documentation is available [here](https://github.com/ndhers/My-Portfolio/blob/main/Automatic_Differentiation/docs/documentation.md).
